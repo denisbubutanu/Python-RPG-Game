@@ -1,0 +1,31 @@
+from GameInterface import Game
+from GameModel import *
+
+char1 = Character("Actor Dave", 100, 15)
+char2 = Wizard("Larry Sender")
+heal = HealingPotion("Healing Potion", 3, 30)
+heal1 = HealingPotion("Healing Potion", 3, 30)
+heal2 = HealingPotion("Healing Potion", 3, 30)
+power1 = AttackUpPotion("Attack Potion", 3, 15)
+grenade = Grenade("Grenade", 30)
+magic1 = MagicPotion("Magic Potion", 3, 3)
+
+enemy1 = Wizard("Justin")
+enemy2 = Character("Primoz", 30, 40)
+
+
+
+
+char2.add_to_pouch(grenade)
+game1 = Game(char2)
+game1.add_enemy(enemy1)
+game1.add_enemy(enemy2)
+enemy1.add_to_pouch(heal1)
+enemy2.add_to_pouch(heal2)
+game1.run()
+
+
+
+
+
+

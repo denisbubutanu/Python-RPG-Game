@@ -1,0 +1,280 @@
+from GameModel import *
+
+class QuitGameException(Exception):
+    """Exception that signals that the player wants to quit.
+
+    Raises:
+        QuitGameException: if the player wants to quit.
+    """
+    pass
+
+def print_separator(width=80):
+    """Print a string of "-" characters.
+
+    Args:
+        width: (default: 45) the number of characters to print.
+    """
+    print("-" * width)
+
+
+def print_double_separator(width=80):
+    """Print a string of "=" equal characters.
+
+    Args:
+        width: (default: 45) the number of characters to print.
+    """
+    print("=" * width)
+
+
+class Game(object):
+    """A class representing the state of our game.
+
+    Attributes:
+        player: a Character object representing the player.
+        enemies: a dict mapping names (of type str) to Characters.
+            Each entry represents an enemy the player must fight.
+    """
+
+    def __init__(self, player):
+        """Construct a new game with the specified Character as the player.
+
+        The game has no enemies initially. These must be added after construction
+        using the add_enemy method.
+
+        Args:
+            player: a Character object representing the player.
+        """
+        self.player: Character = player
+        self.enemies: dict[str, Character] = {}
+
+    def __repr__(self):
+        """Generate a string showing all data about attributes in the game.
+
+        The enemy dictionary will print one enemy at a time. Keys for
+        the dictionary are not shown, since they are always equal to the
+        name of the enemy.
+        """
+        double_sep = "\n" + ("=" * 40) + "\n"
+        single_sep = "\n" + ("-" * 40) + "\n"
+        return "Game Object:" + \
+            double_sep + \
+            "player:" + \
+            single_sep + \
+            str(self.player) + \
+            single_sep + \
+            "enemies:" + \
+            single_sep + \
+            single_sep.join([str(e) for e in self.enemies.values()]) + \
+            double_sep
+
+    def add_enemy(self, enemy):
+        """Add the specified Character to the dictionary of enemies for the game.
+
+        The enemy will be inserted into the enemies dictionary under a key taken
+        from the attribute enemy.name.
+
+        Args:
+            enemy: a Character object representing the enemy to add.
+        """
+        self.enemies[enemy.name] = enemy
+
+    def active_enemies(self):
+        """Return a list of enemy Character objects with health > 0.
+
+        The enemies are returned in the same relative order they were added to the game
+        using the add_enemy method.
+
+        Returns:
+            A list of undefeated enemy Characters.
+        """
+        return [enemy for enemy in self.enemies.values() if enemy.health > 0]
+
+    def print_summary(self):
+        """Prints a summary of the current state of the game.
+
+        This will print to the screen: each character's name and HP.
+        """
+        print("Player Character:")
+        print(f"\t{self.player.name}: {self.player.health} HP")
+        print("Enemies:")
+        for e in self.enemies.values():
+            print(f"\t{e.name}: {e.health} HP")
+
+    def ask_for_character(self):
+        """Prompt for a name and return the corresponding Character object.
+
+        If the player enters their own name, this return the player's own
+        Character object. If they enter an enemy name, it returns this enemy's
+        Character object.
+
+        Returns:
+            A Character object representing the character whose name was entered
+            at the prompt.
+        """
+        while True:
+            # Prompt the user to enter a character name
+            target_name = input("Enter character name: ")
+        
+            # If they enter their own name, return the user's Character
+            try:
+                if target_name == self.player.name:
+                    return self.player
+                # Otherwise, look up the name in the enemies dictionary
+                else:
+                    return self.enemies[target_name]
+            except KeyError:
+                print(f"Invalid character name '{target_name}' entered!")
+
+    def game_turn(self, enemy):
+
+        """Execute one turn for a given enemy character. Enemies can heal another enemy with 0 health,
+        summon a fireball if they are a wizard or attack the player, in that order
+
+        Args:
+            enemy: a Character object representing the enemy who will take
+            this turn.
+        """
+        # Print a header with info about the game at the start of user turn:
+        print_double_separator()
+        print(f"Game Turn: {enemy.name}")
+        print_separator()
+        self.print_summary()
+        print_separator()
+
+        # The enemy attacks the current player character:
+        for badguy in self.enemies.values():
+            if badguy.health == 0 and isinstance(enemy.pouch, HealingPotion):
+                print(f"{enemy.name} uses {enemy.pouch} on {badguy.name}")
+                enemy.use_item(badguy)
+                return
+
+        if isinstance(enemy, Wizard) and enemy.magic >= 3:
+            print(f"{enemy.name} summons fireball...")
+            enemy.fireball([self.player])
+        else:
+            print(f"{enemy.name} attacks {self.player.name} for {enemy.attack_power} points...")
+            enemy.attack(self.player)
+
+    def user_turn(self):
+        """Execute one turn for the player-controlled character.
+
+        On the turn, an information summary will be printed, then the user
+        will be prompted for input, as described in prompt_user.
+        """
+
+        # Print a header with info about the game at the start of enemy turn:
+        print_double_separator()
+        print(f"User Turn: {self.player.name}")
+        print_separator()
+        self.print_summary()
+        print_separator()
+
+        # Prompt the user to carry out their turn
+        self.prompt_user()
+
+    def prompt_user(self):
+        """Prompt the user and execute an action on their character's turn.
+
+        In this turn, the player can enter an action. The player can enter either:
+            "attack" : to be prompted for a character name. The player will then attack the
+                specified character.
+            "fireball": if the player is a wizard, they can summon a fireball to hit all enemies
+            "use" : to be prompted for a target name. The specified
+                item from the player's inventory will then be used on the specified target.
+            "status" : to be prompted for a character name. Detailed information about
+                this character's status will then be shown and the user will be prompted
+                to take another action.
+            "quit" : to exit the game.
+
+        If any other string is entered, the player will be prompted again to enter a valid
+        string.
+        """
+        command = input("Enter Command: ")
+        # ...then determine which command it is:
+        if command == "attack":  # Attack command
+            # Ask the player for a target and then attack this Character
+            target = self.ask_for_character()
+            print(f"{self.player.name} attacks {target.name} for {self.player.attack_power} points...")
+            self.player.attack(target)
+        elif command == "fireball":
+            if isinstance(self.player, Wizard) and self.player.magic >= 3:
+                print(f"{self.player.name} summons fireball...")
+                self.player.fireball(self.active_enemies())
+            elif isinstance(self.player, Wizard) and self.player.magic < 3:
+                print(f"{self.player.name} does not have enough magic points!")
+                self.prompt_user()
+            else:
+                print(f"{self.player.name} is not a wizard!")
+                self.prompt_user()
+        elif command == "use":# Use item command
+            if self.player.pouch is None:
+                print("No item in pouch!")
+                self.prompt_user()
+            else:
+                target = self.ask_for_character()
+                if isinstance(self.player.pouch, MagicPotion) and not isinstance(target, Wizard):
+                    print(f"{target.name} is not a wizard!")
+                    self.prompt_user()
+                else:
+                    print(f"{self.player.name} uses {self.player.pouch} on {target.name}...")
+                    self.player.use_item(target)
+        elif command == "status": # Print user status
+            c = self.ask_for_character()
+            # Convert the character object to a string and print it:
+            print(str(c))
+            # Prompt for another action
+            self.prompt_user()
+        elif command == "quit":
+            raise QuitGameException
+        else:  # The command did not match any known command
+            # Print a message then execute another user turn to get another input
+            print(f"Unknown command '{command}'!")
+            # Prompt for another action
+            self.prompt_user()
+
+    def game_over(self):
+        """Determine if the game has ended or not.
+
+        The game ends if either the player health is 0 or every enemy's health is zero.
+
+        Returns:
+            A bool that is True if the game is now over.
+        """
+
+        # If there are no active enemies, the player has won and the game is over.
+        if len(self.active_enemies()) == 0:
+            print("You have defeated all enemies!")
+            return True
+        # Otherwise, see if the player has been defeated. If so, the game is over.
+        elif self.player.health == 0:
+            print("You were defeated!")
+            return True
+        return False
+
+    def run(self):
+        """Run the game until it is over.
+        """
+        # Continue to alternate player and enemy turns until the game is over
+        try:
+            while not self.game_over():
+                # The active player character takes a turn:
+                # Execute the user turn:
+                self.user_turn()
+
+                # Pause until player presses Enter:
+                input("Press Enter to continue...")
+
+                # Each undefeated enemy takes a turn:
+                for e in self.active_enemies():
+                    # Execute the enemy's turn:
+                    self.game_turn(e)
+
+                    # Pause until player presses Enter:
+                    input("Press Enter to continue...")
+        except QuitGameException:
+            print("Quitting game!")
+            return
+
+        # At this point, the while loop has exited so the game is over.
+        # Print a final message and then exit the function.
+        print("Game Over")
