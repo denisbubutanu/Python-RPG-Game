@@ -147,8 +147,9 @@ class Game(object):
                 print(f"{enemy.name} uses {enemy.pouch} on {badguy.name}")
                 enemy.use_item(badguy)
                 return
-
-        if isinstance(enemy, Wizard) and enemy.magic >= 3:
+        if isinstance(self.player, Assassin) and self.player.isInvisible:
+            print(f"{enemy.name} can't see anyone...")
+        elif isinstance(enemy, Wizard) and enemy.magic >= 3:
             print(f"{enemy.name} summons fireball...")
             enemy.fireball([self.player])
         else:
@@ -179,6 +180,8 @@ class Game(object):
             "attack" : to be prompted for a character name. The player will then attack the
                 specified character.
             "fireball": if the player is a wizard, they can summon a fireball to hit all enemies
+            "invisibility": if the player is an assassin, they can become invisible to not be targetable by enemies and gain a more powerful
+            first attack.
             "use" : to be prompted for a target name. The specified
                 item from the player's inventory will then be used on the specified target.
             "status" : to be prompted for a character name. Detailed information about
@@ -206,6 +209,12 @@ class Game(object):
             else:
                 print(f"{self.player.name} is not a wizard!")
                 self.prompt_user()
+        elif command == "invisibility":
+            if isinstance(self.player, Assassin) and not self.player.isInvisible:
+                print(f"{self.player.name} turns invisible...")
+                self.player.invisibility()
+            elif isinstance(self.player, Assassin) and self.player.isInvisible:
+                print(f"{self.player.name} is already invisible...")
         elif command == "use":# Use item command
             if self.player.pouch is None:
                 print("No item in pouch!")

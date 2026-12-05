@@ -103,7 +103,11 @@ class Character:
         Args:
             target: any created character, be it yourself or an enemy
         """
-        updated_health = target.health - self.attack_power
+        if not isinstance(self, Assassin):
+            updated_health = target.health - self.attack_power
+        elif isinstance(self, Assassin) and self.isInvisible:
+            updated_health = target.health - (3 * self.attack_power)
+            self.isInvisible == False
         target.health = updated_health
         if target.health < 0:
             target.health = 0
@@ -222,6 +226,50 @@ class Wizard(Character):
         """
         return f"{self.name} (Wizard)\nHP: {self.health}\nAP: {self.attack_power}\nMP: {self.magic}\nPouch: {self.pouch}"
 
+
+
+class Assassin(Character):
+
+    """ Character subclass for defining an assassin character/
+
+    Attributes:
+        name: define the name of your character as a string
+        max_health: define the max health of your character
+        attack_power: define the damage per attack your character will inflict on enemies
+
+    """
+    def __init__(self, name, isInvisible = False):
+
+        """ Constructor for creating a new assassin character. Aside from the three attributes, we also define
+        an invisibility ability that the assassin can use at no cost that makes it so they cannot be targeted for attacks
+        and their next attack on an enemy does triple damage. The invisibility then wears off and must be cast again. 
+
+        Args:
+            name: define the name of your character as a string
+            isInvisible: checks whether the character is invisible
+
+        """
+        super().__init__(name, max_health = 35, attack_power = 15)
+        self.isInvisible = isInvisible
+
+
+    def invisibility(self):
+
+        """ Method for making the character invisible, such that the enemies cannot target the character
+
+        """
+        self.isInvisible = True
+
+
+    def __str__(self):
+        """Method for returning a string representation of
+        your character's parameters (name, max health, etc.).
+
+        Returns:
+            string representation of
+            your character's parameters (name, max health, etc.)
+        """
+        return f"{self.name} (Assassin)\nHP: {self.health}\nAP: {self.attack_power}\nPouch: {self.pouch}\nInvisible: {self.isInvisible}"
 
 
 class Consumable(ABC):
