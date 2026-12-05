@@ -12,4 +12,4 @@ To be written
 
 ## How to run
 
-Using GitHub CodeSpace, the following link should allow you to play the game: [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/denisbubutanu/Python-RPG-Game)
+Using GitHub Codespaces, the following link should allow you to play the game: [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/denisbubutanu/Python-RPG-Game)
