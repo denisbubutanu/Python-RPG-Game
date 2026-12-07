@@ -210,11 +210,15 @@ class Game(object):
                 print(f"{self.player.name} is not a wizard!")
                 self.prompt_user()
         elif command == "invisibility":
-            if isinstance(self.player, Assassin) and not self.player.isInvisible:
+            if not isinstance(self.player, Assassin):
+                print(f"{self.player.name} is not an assassin!")
+                self.prompt_user()
+            elif isinstance(self.player, Assassin) and not self.player.isInvisible:
                 print(f"{self.player.name} turns invisible...")
                 self.player.invisibility()
             elif isinstance(self.player, Assassin) and self.player.isInvisible:
                 print(f"{self.player.name} is already invisible...")
+                self.prompt_user()
         elif command == "use":# Use item command
             if self.player.pouch is None:
                 print("No item in pouch!")

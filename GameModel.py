@@ -42,6 +42,7 @@ class Character:
         self.max_health = max_health
         self.attack_power = attack_power
         self._health = max_health
+        self.original_attack_power = attack_power
         self.pouch = None
 
     @property
@@ -98,19 +99,22 @@ class Character:
 
     def attack(self, target):
         """Method for "attacking" a target character. This is done by
-        subtracting your attack power from the target's current hp.
+        subtracting your attack power from the target's current hp. If the attack came from an Assassin 
+        character, we remove their invisibility and revert their attack
 
         Args:
             target: any created character, be it yourself or an enemy
         """
-        if not isinstance(self, Assassin):
-            updated_health = target.health - self.attack_power
-        elif isinstance(self, Assassin) and self.isInvisible:
-            updated_health = target.health - (3 * self.attack_power)
-            self.isInvisible == False
+        updated_health = target.health - self.attack_power
         target.health = updated_health
         if target.health < 0:
             target.health = 0
+        if (isinstance(self, Assassin) and self.isInvisible):
+            self.isInvisible = False
+            self.attack_power = self.original_attack_power
+        if isinstance(self.pouch, AttackUpPotion) and self.pouch.num_uses < self.pouch.original_num_uses:
+            self.attack_power = self.original_attack_power
+
 
     def add_to_pouch(self, item):
         """Method for adding an item to your pouch, initially defined as None. Only adds
@@ -230,7 +234,7 @@ class Wizard(Character):
 
 class Assassin(Character):
 
-    """ Character subclass for defining an assassin character/
+    """ Character subclass for defining an assassin character
 
     Attributes:
         name: define the name of your character as a string
@@ -242,7 +246,8 @@ class Assassin(Character):
 
         """ Constructor for creating a new assassin character. Aside from the three attributes, we also define
         an invisibility ability that the assassin can use at no cost that makes it so they cannot be targeted for attacks
-        and their next attack on an enemy does triple damage. The invisibility then wears off and must be cast again. 
+        and their next attack on an enemy does triple damage. The invisibility and attack increase wear off  
+        after an attack is made
 
         Args:
             name: define the name of your character as a string
@@ -256,8 +261,10 @@ class Assassin(Character):
     def invisibility(self):
 
         """ Method for making the character invisible, such that the enemies cannot target the character
+        as well as premtively tripling the attack power
 
         """
+        self.attack_power *= 3
         self.isInvisible = True
 
 
@@ -290,6 +297,7 @@ class Consumable(ABC):
         Args:
             name: the name of the consumable
             num_uses: the number of times each consumable can be used before it runs out
+            original_num_uses: the number of uses this consumable initially had
         """
         self.name = name
         self.num_uses = num_uses
@@ -364,7 +372,7 @@ class HealingPotion(Consumable):
 class AttackUpPotion(Consumable):
 
     """ Subclass of Consumable for dealing with attack increase potions, which are used to increase the attack
-    power of your character.
+    power of your character until they attack.
 
     Attributes:
         name: the name of the potion you wish
@@ -381,10 +389,12 @@ class AttackUpPotion(Consumable):
             name: the name of the consumable
             num_uses: the number of times each consumable can be used before it runs out
             points_gained: the number by which your attack power increases per use of the potion
+            original_num_uses: the original number of uses that this consumable initially had
 
         """
         super().__init__(name, num_uses)
         self.points_gained = points_gained
+        self.original_num_uses = num_uses
 
     def __repr__(self):
         """Method for returning a string representation of the parameters of a potions
