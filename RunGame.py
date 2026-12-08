@@ -21,8 +21,8 @@ enemy4 = Assassin("Mandy")
 
 
 
-warrior.add_to_pouch(power1)
-game1 = Game(warrior)
+assassin.add_to_pouch(magic1)
+game1 = Game(assassin)
 game1.add_enemy(enemy2)
 game1.add_enemy(enemy4)
 enemy2.add_to_pouch(magic1)

@@ -297,7 +297,7 @@ class Assassin(Character):
         """ Constructor for creating a new assassin character. Aside from the three attributes, we also define
         an invisibility ability that the assassin can use at no cost that makes it so they cannot be targeted for attacks
         and their next attack on an enemy does triple damage. The invisibility and attack increase wear off  
-        after an attack is made
+        after an attack is made or an item is used
 
         Args:
             name: define the name of your character as a string

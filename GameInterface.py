@@ -168,6 +168,9 @@ class Game(object):
             
         if isinstance(self.player, Assassin) and self.player.isInvisible: #logic handling what the enemies do when all player units are invisible
             print(f"{enemy.name} can't see anyone...")
+            if isinstance(enemy, Assassin) and enemy.isInvisible == False: #makes the assassin try to go invisible
+                print(f"{enemy.name} goes invisible...")
+                enemy.invisibility()
             if isinstance(enemy.pouch, HealingPotion): #firstly they try to heal eachother if it is "worth it", i.e if they get full value from the potion
                 for badguy in self.visible_enemies():
                     if badguy.health <= badguy.max_health - 30:
@@ -184,6 +187,7 @@ class Game(object):
                 print(f"{enemy.name} uses {enemy.pouch} on {enemy.name}")
                 enemy.use_item(enemy)
                 return
+            return
 
         """The below is logic for dealing with the cases where wizards do not have enough magic to cast a fireball or 
         archers do not have enough arrows to shoot or the character is a warrior. They try to heal eachother, if not they try to give magic 
@@ -306,20 +310,23 @@ class Game(object):
             elif isinstance(self.player, Archer) and self.player.arrows <= 0:
                 print(f"{self.player.name} does not have enough arrows!")
                 self.prompt_user()
-        elif command == "use":# Use item command
+        elif command == "use":  # Use item command
             if self.player.pouch is None:
                 print("No item in pouch!")
                 self.prompt_user()
+            elif isinstance(self.player.pouch, Grenade):
+                if isinstance(self.player, Assassin) and self.player.isInvisible:
+                    self.player.isInvisible = False
+                print(f"{self.player.name} uses {self.player.pouch} on the enemies...")
+                self.player.use_item(self.visible_enemies())
             else:
+                target = self.ask_for_character()
                 if isinstance(self.player.pouch, MagicPotion) and not isinstance(target, Wizard):
-                    target = self.ask_for_character()
                     print(f"{target.name} is not a wizard!")
                     self.prompt_user()
-                elif isinstance(self.player.pouch, Grenade):
-                    print(f"{self.player.name} uses {self.player.pouch} on the enemies...")
-                    self.player.use_item(self.visible_enemies())
                 else:
-                    target = self.ask_for_character()
+                    if isinstance(self.player, Assassin) and self.player.isInvisible:
+                        self.player.isInvisible = False
                     print(f"{self.player.name} uses {self.player.pouch} on {target.name}...")
                     self.player.use_item(target)
         elif command == "status": # Print user status
