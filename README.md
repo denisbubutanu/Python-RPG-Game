@@ -8,6 +8,18 @@ Over time I added some extra functionality to this than what I had originally su
 ## Skills and design choices
 
 To be written
+Notes to remember all the changes i've done so far:
+
+added ability to fight multiple enemies
+
+added archer and assassin classes with their unique abilities and gimmicks (arrows for archers, invisibility status, etc). Obviously, the enemies also have access to these classes
+
+made grenades AOE
+
+general changes to logic, number tweaks, etc
+
+to be completed: ability to fight alongside allies
+
 
 
 ## How to run
