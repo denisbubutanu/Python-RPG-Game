@@ -12,7 +12,7 @@ Notes to remember all the changes i've done so far:
 
 added ability to fight multiple enemies
 
-added archer and assassin classes with their unique abilities and gimmicks (arrows for archers, invisibility status, critical attack chance, etc). Obviously, the enemies also have access to these classes and abilities
+added archer and assassin and warrior classes with their unique abilities and gimmicks (arrows for archers, invisibility status, critical attack chance, etc). Obviously, the enemies also have access to these classes and abilities
 
 made grenades AOE
 
@@ -20,13 +20,15 @@ added a pass command when otherwise you would be forced to attack yourself in ed
 
 added a back command which can be used to return to the menu where you enter a command if you change you mind on your action
 
-made attack potions lose their effect after an attack (work on bugfixes here such as stacking them, and working proeprly when applying them on others, etc)
-
+made attack potions lose their effect after an attack
 
 general changes to logic, number tweaks, etc
 
-to be completed: ability to fight alongside allies
 add slightly better computer logic so enemies are smarter in their actions
+
+
+to be completed: 
+ability to fight alongside allies
 
 
 
