@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+import random
 
 class NotEnoughMagicException(Exception):
     """Exception that signals that the player does not have enough magic to cast
@@ -18,6 +19,17 @@ class CharacterClassException(Exception):
     Raises:
         CharacterClassException: if the player wants to use a magic potion as any
     character other than a wizard.
+    """
+    pass
+
+class NotEnoughArrowsException(Exception):
+    """Exception that signals that the player does not have enough arrows to cast
+    this ability as an archer character
+
+    Raises:
+        NotEnoughArrowsException: if the player does not have enough arrows to to cast an 
+        ability while playing as the archer character
+
     """
     pass
 
@@ -105,6 +117,7 @@ class Character:
         Args:
             target: any created character, be it yourself or an enemy
         """
+
         updated_health = target.health - self.attack_power
         target.health = updated_health
         if target.health < 0:
@@ -279,6 +292,95 @@ class Assassin(Character):
         return f"{self.name} (Assassin)\nHP: {self.health}\nAP: {self.attack_power}\nPouch: {self.pouch}\nInvisible: {self.isInvisible}"
 
 
+
+class Archer(Character):
+
+    """ Character subclass for defining a archer character. This character shoots with arrows that do more damage than most normal 
+    attacks and have a chance to critically strike the enemy for double damage. When the amount of arrows is depleted, the archer must attack 
+    with his fists in melee range, which do considerably less damage
+
+    Attributes:
+        name: define the name of your character as a string
+        max_health: define the max health of your character
+        attack_power: define the damage per attack your character will inflict on enemies
+
+    """
+    def __init__(self, name, arrows = 3):
+
+        """ Constructor for creating a new archer character. Aside from the three attributes, we also define
+        arrows, which is a resource they may use to deal more damage while having them
+
+        Args:
+            name: define the name of your character as a string
+            arrows: number of arrows the archer has
+
+        """
+        super().__init__(name, max_health = 70, attack_power = 5)
+        self.arrows = arrows
+
+    @property
+    def arrows(self):
+
+        """ "Getter" method used to make it so that arrows have a universal property that there can't be
+         less than 0 of them
+
+         Returns:
+              self._arrows: protected attribute referring to the current arrow amount of a character
+
+        """
+        return self._arrows
+
+    @arrows.setter
+    def arrows(self, new_arrows):
+
+        """ "Setter" method used to set arrows without letting the user directly access the arrows attribute such that
+        it has a universal property that there can't be less than 0
+
+        Args:
+            new_arrows: this is the value that gets changed and compared to 0 and is then set as the
+            current arrow amount of the character
+
+        """
+        if new_arrows < 0:
+            self._arrows = 0
+        else:
+            self._arrows = new_arrows
+
+
+    def arrow_strike(self, target):
+
+        """ Method for hitting an enemy with an arrow, which does more damage than a normal attack and have a chance to 
+        critically strike the enemy for double damage. Each time this is used, one arrow is used. Unlike magic, arrows cannot be replenished
+
+
+        Raises:
+            NotEnoughArrowsException: exception raised if the character does not have enough
+            arrows to cast this attack
+
+        """
+        if self._arrows > 0:
+            if random.randint(1, 100) > 50:
+                print(f"But the arrow is a critical strike, hitting for 40 damage...")
+                updated_health = target.health - 40
+            else:
+                updated_health = target.health - 20
+            target.health = updated_health
+            self._arrows -= 1
+        else:
+            raise NotEnoughArrowsException
+
+
+    def __str__(self):
+        """Method for returning a string representation of
+        your character's parameters (name, max health, etc.).
+
+        Returns:
+            string representation of
+            your character's parameters (name, max health, etc.)
+        """
+        return f"{self.name} (Archer)\nHP: {self.health}\nAP: {self.attack_power}\nARROWS: {self.arrows}\nPouch: {self.pouch}"
+
+    
 class Consumable(ABC):
 
     """ Class where we define subclasses that will act as the items our character can use. We define it

@@ -219,6 +219,17 @@ class Game(object):
             elif isinstance(self.player, Assassin) and self.player.isInvisible:
                 print(f"{self.player.name} is already invisible...")
                 self.prompt_user()
+        elif command == "arrow":
+            target = self.ask_for_character()
+            if not isinstance(self.player, Archer):
+                print(f"{self.player.name} is not an archer!")
+                self.prompt_user()
+            elif isinstance(self.player, Archer) and self.player.arrows > 0:
+                print(f"{self.player.name} strikes {target.name} with an arrow for 20 points...")
+                self.player.arrow_strike(target)
+            elif isinstance(self.player, Archer) and self.player.arrows <= 0:
+                print(f"{self.player.name} does not have enough arrows!")
+                self.prompt_user()
         elif command == "use":# Use item command
             if self.player.pouch is None:
                 print("No item in pouch!")
