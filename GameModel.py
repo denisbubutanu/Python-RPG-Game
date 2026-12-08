@@ -10,7 +10,6 @@ class NotEnoughMagicException(Exception):
         while playing as a wizard character.
 
     """
-    pass
 
 class CharacterClassException(Exception):
     """Exception that signals that the player wants to use a magic potion as any
@@ -41,7 +40,7 @@ class Character:
         max_health: define the max health of your character
         attack_power: define the damage per attack your character will inflict on enemies
     """
-    def __init__(self, name, max_health, attack_power):
+    def __init__(self, name, max_health, attack_power, isInvisible = False):
         """ Method for creating a new character. Aside from the three attributes, we also define self._health
         which is a protected attribute and self.pouch in which we will later add items.
 
@@ -49,10 +48,12 @@ class Character:
             name: define the name of your character as a string
             max_health: define the max health of your character
             attack_power: define the damage per attack your character will inflict on enemies
+            isInvisible: boolean that checks whether this enemy is invisible
         """
         self.name = name
         self.max_health = max_health
         self.attack_power = attack_power
+        self.isInvisible = isInvisible
         self._health = max_health
         self.original_attack_power = attack_power
         self.pouch = None
@@ -124,8 +125,9 @@ class Character:
             target.health = 0
         if (isinstance(self, Assassin) and self.isInvisible):
             self.isInvisible = False
-            self.attack_power = self.original_attack_power
-        if isinstance(self.pouch, AttackUpPotion) and self.pouch.num_uses < self.pouch.original_num_uses:
+        if isinstance(self, Warrior):
+            self.health = self.health + 5
+        if self.attack_power > self.original_attack_power:
             self.attack_power = self.original_attack_power
 
 
@@ -159,6 +161,41 @@ class Character:
             self.pouch = None
         else:
             pass
+
+
+class Warrior(Character):
+
+    """ Character subclass for defining a warrior character. Warriors are melee fighters that gain some health back upon
+    landing an attack on an enemy
+
+    Attributes:
+        name: define the name of your character as a string
+        max_health: define the max health of your character
+        attack_power: define the damage per attack your character will inflict on enemies
+
+    """
+    def __init__(self, name):
+
+        """ Constructor for creating a new wizard character. Aside from the three attributes, we also define
+        magic, which is a resource they may use to summon spells that need it
+
+        Args:
+            name: define the name of your character as a string
+            magic: number of magic points a wizard has
+
+        """
+        super().__init__(name, max_health = 100, attack_power = 15)
+
+
+    def __str__(self):
+        """Method for returning a string representation of
+        your character's parameters (name, max health, etc.).
+
+        Returns:
+            string representation of
+            your character's parameters (name, max health, etc.)
+        """
+        return f"{self.name} (Warrior)\nHP: {self.health}\nAP: {self.attack_power}\nPouch: {self.pouch}"
 
 
 class Wizard(Character):
@@ -255,7 +292,7 @@ class Assassin(Character):
         attack_power: define the damage per attack your character will inflict on enemies
 
     """
-    def __init__(self, name, isInvisible = False):
+    def __init__(self, name):
 
         """ Constructor for creating a new assassin character. Aside from the three attributes, we also define
         an invisibility ability that the assassin can use at no cost that makes it so they cannot be targeted for attacks
@@ -268,13 +305,13 @@ class Assassin(Character):
 
         """
         super().__init__(name, max_health = 35, attack_power = 15)
-        self.isInvisible = isInvisible
 
 
     def invisibility(self):
 
-        """ Method for making the character invisible, such that the enemies cannot target the character
-        as well as premtively tripling the attack power
+        """ Method for making the character invisible, such that the enemies cannot target the character (which makes it so they cannot receive
+        the effects of items from others nor be hit by attacks that hit more than one enemy) as well as premtively tripling the attack power for 
+        the next attack only
 
         """
         self.attack_power *= 3
@@ -360,7 +397,7 @@ class Archer(Character):
         """
         if self._arrows > 0:
             if random.randint(1, 100) > 50:
-                print(f"But the arrow is a critical strike, hitting for 40 damage...")
+                print(f"But the arrow is a critical strike, hitting for 40 damage instead...")
                 updated_health = target.health - 40
             else:
                 updated_health = target.health - 20
@@ -399,7 +436,6 @@ class Consumable(ABC):
         Args:
             name: the name of the consumable
             num_uses: the number of times each consumable can be used before it runs out
-            original_num_uses: the number of uses this consumable initially had
         """
         self.name = name
         self.num_uses = num_uses
@@ -474,7 +510,7 @@ class HealingPotion(Consumable):
 class AttackUpPotion(Consumable):
 
     """ Subclass of Consumable for dealing with attack increase potions, which are used to increase the attack
-    power of your character until they attack.
+    power of your character until they attack. Note, this only increases the attack power and has no effect on magic or arrows
 
     Attributes:
         name: the name of the potion you wish
@@ -519,7 +555,6 @@ class AttackUpPotion(Consumable):
         updated_attack_power = target.attack_power + self.points_gained
         target.attack_power = updated_attack_power
 
-
 class Grenade(Consumable):
 
     """ Subclass of Consumable for dealing with grenades, which are used to damage a target.
@@ -540,7 +575,7 @@ class Grenade(Consumable):
             damage: the number by which a target's health will be decreased upon the use of this item
 
         """
-        super().__init__(name, 1)
+        super().__init__(name, 2)
         self.damage = damage
 
     def __repr__(self):
@@ -555,14 +590,15 @@ class Grenade(Consumable):
         """
         return f"{self.name} (uses: {self.num_uses})"
 
-    def apply_effect(self, target):
+    def apply_effect(self, targets):
         """Method for applying the effect of the potion you have equipped in your pouch.
 
         Args:
             target: the designated target on which you wish to apply the effects of the potion
         """
-        updated_enemy_health = target.health - self.damage
-        target.health = updated_enemy_health
+        for target in targets:
+            updated_health = target.health - self.damage
+            target.health = updated_health
 
 
 class MagicPotion(Consumable):
