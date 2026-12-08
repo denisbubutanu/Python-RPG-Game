@@ -23,10 +23,10 @@ enemy4 = Assassin("Mandy")
 
 warrior.add_to_pouch(power1)
 game1 = Game(warrior)
-game1.add_enemy(enemy1)
-game1.add_enemy(enemy3)
-enemy1.add_to_pouch(heal1)
-enemy2.add_to_pouch(heal2)
+game1.add_enemy(enemy2)
+game1.add_enemy(enemy4)
+enemy2.add_to_pouch(magic1)
+enemy4.add_to_pouch(heal2)
 game1.run()
 
 

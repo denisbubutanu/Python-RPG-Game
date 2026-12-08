@@ -161,7 +161,7 @@ class Game(object):
 
         # The enemy attacks the current player character:
         for badguy in self.enemies.values(): #prioritises reviving an enemy if their health is 0
-            if badguy.health == 0 and isinstance(enemy.pouch, HealingPotion):
+            if badguy.health == 0 and isinstance(enemy.pouch, HealingPotion) and enemy.isInvisible == False:
                 print(f"{enemy.name} uses {enemy.pouch} on {badguy.name}")
                 enemy.use_item(badguy)
                 return
