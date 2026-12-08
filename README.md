@@ -16,6 +16,8 @@ added archer and assassin classes with their unique abilities and gimmicks (arro
 
 made grenades AOE
 
+made attack potions lose their effect after an attack
+
 general changes to logic, number tweaks, etc
 
 to be completed: ability to fight alongside allies
