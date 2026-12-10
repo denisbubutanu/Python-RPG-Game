@@ -29,7 +29,8 @@ add slightly better computer logic so enemies are smarter in their actions
 
 to be completed: 
 ability to fight alongside allies
-
+fix bug where if i go invis first thing eventually the nemy attacks the wrong target first
+fix a bug wehre statusing an invis enemy bugs the board
 
 
 ## How to run
