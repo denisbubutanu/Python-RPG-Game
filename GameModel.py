@@ -97,7 +97,7 @@ class Character:
             string representation of
             your character's parameters (name, max health, etc.)
         """
-        return f"{self.name}\nHP: {self.health}\nAP: {self.attack_power}\nPouch: {self.pouch}"
+        return f"\n{self.name}\nHP: {self.health}\nAP: {self.attack_power}\nPouch: {self.pouch}\n"
 
     def __repr__(self):
         """Method for returning a string representation of
@@ -108,7 +108,7 @@ class Character:
             string representation of
             your character's parameters (name, max health, etc.)
         """
-        return f"Name:{self.name}\nHP:{self.health}\nAP:{self.attack_power}\nPouch:{self.pouch}"
+        return f"\nName:{self.name}\nHP:{self.health}\nAP:{self.attack_power}\nPouch:{self.pouch}\n"
 
     def attack(self, target):
         """Method for "attacking" a target character. This is done by
@@ -195,7 +195,7 @@ class Warrior(Character):
             string representation of
             your character's parameters (name, max health, etc.)
         """
-        return f"{self.name} (Warrior)\nHP: {self.health}\nAP: {self.attack_power}\nPouch: {self.pouch}"
+        return f"\n{self.name} (Warrior)\nHP: {self.health}\nAP: {self.attack_power}\nPouch: {self.pouch}\n"
 
 
 class Wizard(Character):
@@ -278,7 +278,7 @@ class Wizard(Character):
             string representation of
             your character's parameters (name, max health, etc.)
         """
-        return f"{self.name} (Wizard)\nHP: {self.health}\nAP: {self.attack_power}\nMP: {self.magic}\nPouch: {self.pouch}"
+        return f"\n{self.name} (Wizard)\nHP: {self.health}\nAP: {self.attack_power}\nMP: {self.magic}\nPouch: {self.pouch}\n"
 
 
 
@@ -326,7 +326,7 @@ class Assassin(Character):
             string representation of
             your character's parameters (name, max health, etc.)
         """
-        return f"{self.name} (Assassin)\nHP: {self.health}\nAP: {self.attack_power}\nPouch: {self.pouch}\nInvisible: {self.isInvisible}"
+        return f"\n{self.name} (Assassin)\nHP: {self.health}\nAP: {self.attack_power}\nPouch: {self.pouch}\nInvisible: {self.isInvisible}\n"
 
 
 
@@ -415,7 +415,7 @@ class Archer(Character):
             string representation of
             your character's parameters (name, max health, etc.)
         """
-        return f"{self.name} (Archer)\nHP: {self.health}\nAP: {self.attack_power}\nARROWS: {self.arrows}\nPouch: {self.pouch}"
+        return f"\n{self.name} (Archer)\nHP: {self.health}\nAP: {self.attack_power}\nARROWS: {self.arrows}\nPouch: {self.pouch}\n"
 
     
 class Consumable(ABC):
