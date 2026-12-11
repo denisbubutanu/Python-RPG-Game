@@ -125,8 +125,8 @@ class Character:
             target.health = 0
         if (isinstance(self, Assassin) and self.isInvisible):
             self.isInvisible = False
-        if isinstance(self, Warrior):
-            self.health = self.health + 5
+        if isinstance(self, Supporter):
+            self.health = self.health + 10
         if self.attack_power > self.original_attack_power:
             self.attack_power = self.original_attack_power
 
@@ -140,6 +140,8 @@ class Character:
         """
         if item.num_uses > 0:
             self.pouch = item
+            if isinstance(self, Supporter):
+                item.num_uses += 1
         else:
             pass
 
@@ -163,10 +165,10 @@ class Character:
             pass
 
 
-class Warrior(Character):
+class Supporter(Character):
 
-    """ Character subclass for defining a warrior character. Warriors are melee fighters that gain some health back upon
-    landing an attack on an enemy
+    """ Character subclass for defining a Supporter character. Supporter have an additional use of whatever item they have stored. They are by 
+    default the units with the most health points
 
     Attributes:
         name: define the name of your character as a string
@@ -195,7 +197,7 @@ class Warrior(Character):
             string representation of
             your character's parameters (name, max health, etc.)
         """
-        return f"\n{self.name} (Warrior)\nHP: {self.health}\nAP: {self.attack_power}\nPouch: {self.pouch}\n"
+        return f"\n{self.name} (Supporter)\nHP: {self.health}\nAP: {self.attack_power}\nPouch: {self.pouch}\n"
 
 
 class Wizard(Character):
@@ -564,7 +566,7 @@ class Grenade(Consumable):
         damage: the number by which a target's health will be decreased upon the use of this item
 
     """
-    def __init__(self, name, damage):
+    def __init__(self, name, num_uses, damage):
 
         """ Constructor for defining grenades for this subclass. Note that the attribute is
          "taken" from the superclass Consumable, whereas we define the second one
@@ -576,6 +578,7 @@ class Grenade(Consumable):
 
         """
         super().__init__(name, 2)
+        self.num_uses = num_uses
         self.damage = damage
 
     def __repr__(self):

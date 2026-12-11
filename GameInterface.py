@@ -1,4 +1,5 @@
 from GameModel import *
+from itertools import zip_longest
 
 class QuitGameException(Exception):
     """Exception that signals that the player wants to quit.
@@ -288,13 +289,13 @@ class Game(object):
             return
 
         """The below is logic for dealing with the cases where wizards do not have enough magic to cast a fireball or 
-        archers do not have enough arrows to shoot or the character is a warrior. They try to heal eachother, if not they try to give magic 
+        archers do not have enough arrows to shoot or the character is a supporter. They try to heal eachother, if not they try to give magic 
         to their wizard, if not they try to throw a grenade, if not they try to buff their attack power, and lastly they simply attack. 
 
         Notice, the assassin is not included here as it is an inherently more "greedy" class that is best used solely for offense. They will still 
         use healing potions when their allies have 0 health.
         """
-        if (isinstance(enemy, Wizard) and enemy.magic < 3) or (isinstance(enemy, Archer) and enemy.arrows <= 0) or (isinstance(enemy, Warrior)):
+        if (isinstance(enemy, Wizard) and enemy.magic < 3) or (isinstance(enemy, Archer) and enemy.arrows <= 0) or (isinstance(enemy, Supporter)):
             if isinstance(enemy.pouch, HealingPotion): #makes the character try to heal a target
                 for badguy in self.visible_enemies():
                     if badguy.health <= badguy.max_health - 30:
@@ -465,53 +466,30 @@ class Game(object):
             self.prompt_user(ally)
 
     def game_over(self):
-        """Determine if the game has ended or not.
-
-        The game ends if either the player health is 0 or every enemy's health is zero.
-
-        Returns:
-            A bool that is True if the game is now over.
-        """
-
-        # If there are no remaining enemies, the player has won and the game is over.
-        if len(self.remaining_enemies()) == 0:
-            print("You have defeated all enemies!")
-            return True
-        # Otherwise, see if the player has been defeated. If so, the game is over.
-        elif len(self.remaining_allies()) == 0:
-            print("You were defeated!")
-            return True
-        return False
+        """Determine if the game has ended or not."""
+        return len(self.remaining_enemies()) == 0 or len(self.remaining_allies()) == 0
 
     def run(self):
-        """Run the game until it is over.
-        """
-        # Continue to alternate player and enemy turns until the game is over
-        ally_id = 0
-        enemy_id = 0
-        num_allies = len(self.remaining_allies())
-        num_enemies = len(self.remaining_enemies())
+        """Run the game until it is over."""
         try:
             while not self.game_over():
-                # The active player character takes a turn:
-                # Execute the user turn:
-                self.user_turn(self.remaining_allies()[ally_id])
-                input("Press Enter to continue...")
-                ally_id += 1
-                if ally_id > num_allies:
-                    ally_id = 0
-
-                self.game_turn(self.remaining_enemies()[enemy_id])
-                input("Press Enter to continue...")
-                enemy_id += 1
-                if enemy_id > num_enemies:
-                    enemy_id = 0
-
-
+                for ally, enemy in zip_longest(self.remaining_allies(), self.remaining_enemies()):
+                    if self.game_over():
+                        break
+                    if ally is not None and ally in self.remaining_allies():
+                        self.user_turn(ally)
+                        input("Press Enter to continue...")
+                    if self.game_over():
+                        break
+                    if enemy is not None and enemy in self.remaining_enemies():
+                        self.game_turn(enemy)
+                        input("Press Enter to continue...")
         except QuitGameException:
             print("Quitting game!")
             return
 
-        # At this point, the while loop has exited so the game is over.
-        # Print a final message and then exit the function.
+        if len(self.remaining_enemies()) == 0:
+            print("You have defeated all enemies!")
+        elif len(self.remaining_allies()) == 0:
+            print("You were defeated!")
         print("Game Over")
