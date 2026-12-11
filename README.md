@@ -48,9 +48,9 @@ Every class has different base stats and unique abilities. Enemies use the same 
 
 | Class | Strength | Trade-off |
 |---|---|---|
-| **Warrior** | High health and attack. Heals on attack and gets **+1 use** of their equipped item. | Reliable, but with no flashy damage output. Doubles as a support character thanks to the extra item use. |
+| **Warrior** | High health and attack. Heals on attack and gets **+1 use** of their equipped item. | Consistent and reliable. Doubles as a support character thanks to the extra item use. |
 | **Wizard** | Casts a **fireball spell that hits the whole enemy team**, costing magic points. | Low health and weak basic attacks. Cannot cast magic without enough magic points. |
-| **Archer** | Arrows deal bonus damage and can **critically strike for double damage**. | Arrows are finite and can't be restocked, so they burn out fast. |
+| **Archer** | Arrows deal bonus damage and can **critically strike for double damage**. | Arrows are finite and can't be restocked, so Archers are front-loaded damage dealers. |
 | **Assassin** | Can go **invisible** (untargetable, immune to damage). The first attack after breaking invisibility deals **triple damage**. | Lowest health. While invisible, allies can't heal or buff them either. High risk, high reward. |
 
 Gif here of the different classes
@@ -90,9 +90,9 @@ Gif of assassin breaking invisibility and getting punished
 
 ### 3. Enemy AI that plays to win
 Enemy logic took a lot of iteration. It follows a priority system:
-1. **Revive/heal teammates**, especially anyone at 0 HP
-2. **Give Magic Potions to Wizards**, particularly when their alternative is a weak basic attack
-3. **Target the lowest-health ally**, which makes Assassins and Wizards the usual priority targets
+1. **Revives/heals teammates**, especially anyone at 0 HP
+2. **Gives Magic Potions to Wizards**, particularly when their alternative is a weak basic attack
+3. **Targets the lowest-health player-controlled character**, which makes Assassins and Wizards the usual priority targets
 
 gif here of enemies making smart decisions
 
@@ -104,14 +104,14 @@ gif here of enemies making smart decisions
 gif here of enemy assassin going invisible and disappearring from the list 
 
 ### 5. Rewarding team upkeep over "one-man army" strategies
-I didn't want the optimal play to be buffing one character and sacrificing the rest as through testing I found that to not be particularly interesting because the user has less considerations to make about what the optimal play when there are less characters available. So **the team with more living units attacks more often**; ignoring downed teammates is punished, and keeping everyone alive is comparatively more rewarded.
+One-man army strategies refer to stacking buffs on one character to make them very powerful at the cost of neglecting the rest of the team. In testing, I found that such strategies are far less interesting for the user to play, since with less characters there are less options for the user to consider, which gives rise to more linear gameplay. So **the team with more living units attacks more often**; ignoring downed teammates is punished, and keeping everyone alive is comparatively more rewarded.
 
 ---
 
 ## 🔍 What I'd Improve
 
-- **Late-game can feel stale:** Since the enemy AI targets the lowest-health unit, high-health Warriors seldom get hit and often end up as the last survivors. Revival helps, but a smarter targeting model (e.g. weighing threat level, not just HP) would fix this.
-- **The disincentivisation of one-man-armies gets rid of strategy variance:** Despite the fact that I believe that it makes for more interesting gameplay if there are more units available for the player, there is some loss of playstyle variety here that can probably be alleviated given better balancing.
+- **Late-game can feel stale:** Since the enemy AI targets the lowest-health unit, high-health Warriors seldom get hit and often end up as the last survivors. Revival helps, but a smarter targeting model (e.g. weighing threat level, not just HP) would alleviate this issue.
+- **The disincentivisation of one-man-armies gets rid of strategy variance:** Even though more units for the player to control makes for more interesting gameplay and decision-making, there is some loss of playstyle variety here that can probably be alleviated given better balancing.
 
 ---
 
