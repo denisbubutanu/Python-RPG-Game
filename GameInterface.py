@@ -487,21 +487,27 @@ class Game(object):
         """Run the game until it is over.
         """
         # Continue to alternate player and enemy turns until the game is over
-        allies_turn = False
-        allies_id = 0
-        enemies_id = 0
+        ally_id = 0
+        enemy_id = 0
+        num_allies = len(self.remaining_allies())
+        num_enemies = len(self.remaining_enemies())
         try:
             while not self.game_over():
                 # The active player character takes a turn:
                 # Execute the user turn:
-                for ally in self.remaining_allies():
+                self.user_turn(self.remaining_allies()[ally_id])
+                input("Press Enter to continue...")
+                ally_id += 1
+                if ally_id > num_allies:
+                    ally_id = 0
 
-                    self.user_turn(ally)
-                    input("Press Enter to continue...")
+                self.game_turn(self.remaining_enemies()[enemy_id])
+                input("Press Enter to continue...")
+                enemy_id += 1
+                if enemy_id > num_enemies:
+                    enemy_id = 0
 
-                for enemy in self.remaining_enemies():
-                    self.game_turn(enemy)
-                    input("Press Enter to continue...")
+
         except QuitGameException:
             print("Quitting game!")
             return
