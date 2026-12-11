@@ -5,6 +5,7 @@ A turn-based RPG played in the terminal. You command a party of allies against a
 Gif here of a turn or so
 
 **Started as:** university coursework to practise OOP (classes, objects, getters/setters). It initially started as being a 1 vs 1 game with only two classes and far less nuance. 
+
 **Became:** a full game with multiple allies and enemies, four classes, an item system and enemy AI that makes situational decisions. I felt as if this project had a solid foundation but could be made far more interesting with some more class and mechanics variety as well as extending its framework from a 1 vs 1 to multiple allies fighting multiple enemies
 
 ---
