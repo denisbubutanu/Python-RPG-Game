@@ -28,8 +28,7 @@ add slightly better computer logic so enemies are smarter in their actions
 
 
 to be completed: 
-ability to fight alongside allies
-
+alternate turns between enemies and allies
 
 
 ## How to run
