@@ -17,7 +17,7 @@ enemy2 = Wizard("Primoz")
 enemy3 = Archer("Nizma")
 enemy4 = Assassin("Mandy")
 
-warrior = Character("Actor", 1000, 15)
+warrior = Character("Actor", 1000, 150)
 mage = Wizard("Larry")
 archer = Archer("Donny")
 assassin = Assassin("Vin")

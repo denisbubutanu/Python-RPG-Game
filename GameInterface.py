@@ -90,6 +90,7 @@ class Game(object):
         """
         self.allies[ally.name] = ally
 
+
     def remaining_allies(self):
         """Add the specified Character to the dictionary of enemies for the game.
 
@@ -99,7 +100,16 @@ class Game(object):
         Args:
             enemy: a Character object representing the enemy to add.
         """
-        return [ally for ally in self.allies.values() if ally.health > 0]
+        remaining_allies_list = []
+        for ally in self.allies.values():
+            if ally.health > 0:
+                remaining_allies_list.append(ally)
+            if isinstance(ally, Assassin): #such that assassin characters go first
+                try:
+                    remaining_allies_list.insert(0, remaining_allies_list.pop(remaining_allies_list.index(ally)))
+                except ValueError:
+                    continue
+        return remaining_allies_list
 
     def remaining_enemies(self):
         """Return a list of enemy Character objects with health > 0.
@@ -110,7 +120,16 @@ class Game(object):
         Returns:
             A list of undefeated enemy Characters.
         """
-        return [enemy for enemy in self.enemies.values() if enemy.health > 0]
+        remaining_enemies_list = []
+        for enemy in self.enemies.values():
+            if enemy.health > 0:
+                remaining_enemies_list.append(enemy)
+            if isinstance(enemy, Assassin): #such that assassin characters go first
+                try:
+                    remaining_enemies_list.insert(0, remaining_enemies_list.pop(remaining_enemies_list.index(enemy)))
+                except ValueError:
+                    continue
+        return remaining_enemies_list
 
     def visible_enemies(self):
         """Return a list of enemy Character objects with health > 0 and such that they are not invisible.
@@ -122,7 +141,16 @@ class Game(object):
             A list of undefeated enemy Characters that are also not invisible. The invisible enemies disappear from this list and are no longer 
             targettable
         """
-        return [enemy for enemy in self.enemies.values() if enemy.health > 0 and enemy.isInvisible == False]
+        remaining_enemies_list = []
+        for enemy in self.enemies.values():
+            if enemy.isInvisible == False:
+                remaining_enemies_list.append(enemy)
+            if isinstance(enemy, Assassin): #such that assassin characters go first
+                try:
+                    remaining_enemies_list.insert(0, remaining_enemies_list.pop(remaining_enemies_list.index(enemy)))
+                except ValueError:
+                    continue
+        return remaining_enemies_list
 
     def visible_allies(self):
         """Return a list of ally Character objects with health > 0 and such that they are not invisible.
@@ -134,7 +162,16 @@ class Game(object):
             A list of undefeated enemy Characters that are also not invisible. The invisible enemies disappear from this list and are no longer 
             targettable
         """
-        return [ally for ally in self.allies.values() if ally.health > 0 and ally.isInvisible == False]
+        remaining_allies_list = []
+        for ally in self.allies.values():
+            if ally.isInvisible == False and ally not in remaining_allies_list:
+                remaining_allies_list.append(ally)
+            if isinstance(ally, Assassin): #such that assassin characters go first
+                try:
+                    remaining_allies_list.insert(0, remaining_allies_list.pop(remaining_allies_list.index(ally)))
+                except ValueError:
+                    continue
+        return remaining_allies_list
 
     def print_summary(self):
         """Prints a summary of the current state of the game.
@@ -142,18 +179,29 @@ class Game(object):
         This will print to the screen: each character's name and HP.
         """
         print("Allies:")
-        for e in self.visible_allies():
-            print(f"\t{e.name}: {e.health} HP")
+        assassin_first_list = []
+        for ally in self.allies.values():
+                assassin_first_list.append(ally)
+                if isinstance(ally, Assassin): #such that assassin characters go first
+                    try:
+                        assassin_first_list.insert(0, assassin_first_list.pop(assassin_first_list.index(ally)))
+                    except ValueError:
+                        continue
+        for e in assassin_first_list:
+            if e.isInvisible:
+                print(f"\t{e.name} ({type(e).__name__}) (Invisible): {e.health} HP")
+            else:
+                print(f"\t{e.name} ({type(e).__name__}): {e.health} HP")
         print("Enemies:")
         for e in self.visible_enemies():
-            print(f"\t{e.name}: {e.health} HP")
+            print(f"\t{e.name} ({type(e).__name__}): {e.health} HP")
 
-    def ask_for_character(self):
+    def ask_for_character(self, current_character):
         """Prompt for a name and return the corresponding Character object.
 
         If the player enters an ally's name, this returns the ally's
         Character object. If they enter an enemy name, it returns this enemy's
-        Character object.
+        Character object. It also keeps track of who the currect turn character is
 
         Returns:
             A Character object representing the character whose name was entered
@@ -166,11 +214,7 @@ class Game(object):
                 return self.allies[target_name]
             elif target_name in self.enemies:
                 enemy = self.enemies[target_name]
-                if enemy.isInvisible:
-                    print(f"{target_name} seemed to have just disappeared into thin air and cannot be seen...")
-                    self.prompt_user()
-                else:
-                    return enemy
+                return enemy
             else:
                 print(f"Invalid character name '{target_name}' entered!")
 
@@ -189,7 +233,8 @@ class Game(object):
        
        hp_list = []
        for e in allies:
-           hp_list.append(e.health)
+           if e.health > 0 and e.isInvisible == False:
+            hp_list.append(e.health)
         
        lowest_health = min(hp_list)
        for e in allies:
@@ -219,7 +264,7 @@ class Game(object):
                 enemy.use_item(badguy)
                 return
             
-        if len(self.visible_allies()) == 0 and len(self.remaining_allies()) != 0: #logic handling what the enemies do when all remaining ally units are invisible
+        if all(e.isInvisible == True for e in self.visible_allies()): #logic handling what the enemies do when all remaining ally units are invisible
             print(f"{enemy.name} can't see anyone...")
             if isinstance(enemy, Assassin) and enemy.isInvisible == False: #makes the assassin try to go invisible
                 print(f"{enemy.name} goes invisible...")
@@ -284,6 +329,7 @@ class Game(object):
             print(f"{enemy.name} attacks {self.target_selection().name} for {enemy.attack_power} points...") #if all else fails, the characters will simply try attacking
             enemy.attack(self.target_selection())
 
+
     def user_turn(self, ally):
         """Execute one turn for the player-controlled character.
 
@@ -292,7 +338,10 @@ class Game(object):
         """
         # Print a header with info about the game at the start of enemy turn:
         print_double_separator()
-        print(f"User Turn: {ally.name}")
+        if ally.isInvisible:
+            print(f"User Turn: {ally.name} (Invisible to enemies)")
+        else:
+            print(f"User Turn: {ally.name}")
         print_separator()
         self.print_summary()
         print_separator()
@@ -328,9 +377,13 @@ class Game(object):
         # ...then determine which command it is:
         if command == "attack":  # Attack command
             # Ask the player for a target and then attack this Character
-            target = self.ask_for_character()
-            print(f"{ally.name} attacks {target.name} for {ally.attack_power} points...")
-            ally.attack(target)
+            target = self.ask_for_character(ally)
+            if target.isInvisible:
+                print("This enemy is invisible and cannot be targeted or hit by anything...")
+                self.prompt_user(ally)
+            else:
+                print(f"{ally.name} attacks {target.name} for {ally.attack_power} points...")
+                ally.attack(target)
         elif command == "fireball":# Use fireball command
             if isinstance(ally, Wizard) and ally.magic >= 3:
                 print(f"{ally.name} summons fireball...")
@@ -356,9 +409,13 @@ class Game(object):
                 print(f"{ally.name} is not an archer!")
                 self.prompt_user(ally)
             elif isinstance(ally, Archer) and ally.arrows > 0:
-                target = self.ask_for_character()
-                print(f"{ally.name} strikes {target.name} with an arrow for 20 points...")
-                ally.arrow_strike(target)
+                target = self.ask_for_character(ally)
+                if target.isInvisible:
+                    print("This enemy is invisible and cannot be targeted or hit by anything...")
+                    self.prompt_user(ally)
+                else:
+                    print(f"{ally.name} strikes {target.name} with an arrow for 20 points...")
+                    ally.arrow_strike(target)
             elif isinstance(ally, Archer) and ally.arrows <= 0:
                 print(f"{ally.name} does not have enough arrows!")
                 self.prompt_user(ally)
@@ -372,26 +429,33 @@ class Game(object):
                 print(f"{ally.name} uses {ally.pouch} on the enemies...")
                 ally.use_item(self.visible_enemies())
             else:
-                target = self.ask_for_character()
-                if isinstance(ally.pouch, MagicPotion) and not isinstance(target, Wizard):
-                    print(f"{target.name} is not a wizard!")
+                target = self.ask_for_character(ally)
+                if target.isInvisible:
+                    print("This enemy is invisible and cannot be targeted or hit by anything...")
                     self.prompt_user(ally)
                 else:
-                    if isinstance(ally, Assassin) and ally.isInvisible:
-                        ally.isInvisible = False
-                    print(f"{ally.name} uses {ally.pouch} on {target.name}...")
-                    ally.use_item(target)
+                    if isinstance(ally.pouch, MagicPotion) and not isinstance(target, Wizard):
+                        print(f"{target.name} is not a wizard!")
+                        self.prompt_user(ally)
+                    else:
+                        if isinstance(ally, Assassin) and ally.isInvisible:
+                            ally.isInvisible = False
+                        print(f"{ally.name} uses {ally.pouch} on {target.name}...")
+                        ally.use_item(target)
         elif command == "status": # Print user status
-            c = self.ask_for_character()
-            # Convert the character object to a string and print it:
-            print(str(c))
-            # Prompt for another action
+            c = self.ask_for_character(ally)
+            if c.isInvisible and c in self.remaining_enemies():
+                print(f"{c.name} seemed to have just disappeared into thin air and cannot be seen...")
+            else:
+                # Convert the character object to a string and print it:
+                print(str(c))
+                # Prompt for another action
             self.prompt_user(ally)
         elif command == "quit":
             raise QuitGameException
         elif command == "pass":
-            """ This command is useful for testing and also in edge cases where the player character would be forced to attack 
-            itself in order to proceed
+            """ This command is useful for testing and also in edge cases, particularly with assassins, where the player character 
+            would be forced to attack itself in order to proceed
             """
             pass
         else:  # The command did not match any known command
@@ -422,23 +486,21 @@ class Game(object):
     def run(self):
         """Run the game until it is over.
         """
-        # Continue to alternate player and enemy turns until the game is overv
+        # Continue to alternate player and enemy turns until the game is over
+        allies_turn = False
+        allies_id = 0
+        enemies_id = 0
         try:
             while not self.game_over():
                 # The active player character takes a turn:
                 # Execute the user turn:
-                for e in self.remaining_allies():
-                    self.user_turn(e)
+                for ally in self.remaining_allies():
 
-                # Pause until player presses Enter:
-                input("Press Enter to continue...")
+                    self.user_turn(ally)
+                    input("Press Enter to continue...")
 
-                # Each undefeated enemy takes a turn:
-                for e in self.remaining_enemies():
-                    # Execute the enemy's turn:
-                    self.game_turn(e)
-
-                    # Pause until player presses Enter:
+                for enemy in self.remaining_enemies():
+                    self.game_turn(enemy)
                     input("Press Enter to continue...")
         except QuitGameException:
             print("Quitting game!")
