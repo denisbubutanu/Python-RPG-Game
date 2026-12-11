@@ -6,7 +6,7 @@ Gif here of a turn or so
 
 **Started as:** university coursework to practise OOP (classes, objects, getters/setters). It initially started as being a 1 vs 1 game with only two classes and far less nuance. 
 
-**Became:** a full game with multiple allies and enemies, four classes, an item system and enemy AI that makes situational decisions. I felt as if this project had a solid foundation but could be made far more interesting with some more class and mechanics variety as well as extending its framework from a 1 vs 1 to multiple allies fighting multiple enemies
+**Became:** a full game with multiple allies and enemies, four classes, an item system and enemy AI that makes situational decisions. I felt as if this project had a solid foundation but could be made far more interesting with some more class and mechanics variety as well as extending its framework from a 1 vs 1 to multiple allies fighting multiple enemies.
 
 ---
 
@@ -25,7 +25,22 @@ Gif here of a turn or so
 
 Using GitHub Codespaces, the following link should allow you to play the game: [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/denisbubutanu/Python-RPG-Game)
 
+---
 
+## Supported terminal commands to play the game (please note, the commands and the names of the characters are case sensitive).
+
+| | |
+|---|---|
+| **attack** | current turn character attacks the target character |
+| **fireball** | current turn character casts a fireball to damage all enemies if the character is a Wizard and has enough magic points|
+| **invisibility** | current turn character goes invisible if the character is an Assassin and is not already invisible |
+| **arrow** | current turn character shoots the target with an arrow if the character is an Archer and has enough arrows |
+| **use** | current turn character uses the item currently in their pouch on the target if the item has enough uses left |
+| **status** | current turn character checks the status of another target character. This does not take the character's turn |
+| **pass** | current turn character's turn is passed. Mostly developer command used for debugging and seldom useful in edge cases in combat with invisible characters |
+| **quit** | instantly ends the game |
+
+---
 
 ## 🧙 Character Classes
 
