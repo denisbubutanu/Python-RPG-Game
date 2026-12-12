@@ -2,7 +2,6 @@
 
 A turn-based RPG played in the terminal. You command a party of allies against a team of computer-controlled enemies, each with a distinct class, special abilities and items.
 
-<br/><br/>
 <img width="800" height="335" alt="ScreenRecording2026-12-12182522-ezgif com-added-text" src="https://github.com/user-attachments/assets/b622843f-22e2-4be6-bec3-3ca61681d2ca" />
 <br/><br/>
 
