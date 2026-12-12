@@ -54,7 +54,7 @@ Every class has different base stats and unique abilities. Enemies use the same 
 | **Archer** | Arrows deal bonus damage and can **critically strike for double damage**. | Arrows are finite and can't be restocked, so Archers are front-loaded damage dealers. |
 | **Assassin** | Can go **invisible** (untargetable, immune to damage). The first attack after breaking invisibility deals **triple damage**. | Lowest health. While invisible, allies can't heal or buff them either. High risk, high reward. |
 
-<img width="1030" height="460" alt="image" src="https://github.com/user-attachments/assets/e445732a-f9dc-46ad-9b00-4cef7fdeb1c7" />
+<img width="630" height="260" alt="image" src="https://github.com/user-attachments/assets/e445732a-f9dc-46ad-9b00-4cef7fdeb1c7" />
 <br/><br/>
 
 ---
