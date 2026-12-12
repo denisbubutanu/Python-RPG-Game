@@ -88,22 +88,19 @@ Because there are multiple allies, each holding different items, *who carries wh
 ### 2. Turn order changes how you play
 The enemy Assassin's invisibility window is short and dangerous. A smart player saves **Attack Potions** for the moment it breaks cover, so they can eliminate it in the brief window before it vanishes again.
 
-Gif of assassin breaking invisibility and getting punished
-
 ### 3. Enemy AI that plays to win
 Enemy logic took a lot of iteration. It follows a priority system:
 1. **Revives/heals teammates**, especially anyone at 0 HP
 2. **Gives Magic Potions to Wizards**, particularly when their alternative is a weak basic attack
 3. **Targets the lowest-health player-controlled character**, which makes Assassins and Wizards the usual priority targets
 
-gif here of enemies making smart decisions
-
 ### 4. Thematic choices vs informative choices
 
 - **Enemy Assassins disappear from the enemy list** when invisible, which is thematically accurate with going invisible and builds tension for their return
 - **Allied Assassins stay on your list, marked as invisible.** I wanted players to be have the ability to keep track of their own units and to avoid confusion when it is the turn of an invisible character but it is missing from the list. As such, I decided to trade some thematic accuracy here for better readability and information
 
-gif here of enemy assassin going invisible and disappearring from the list 
+<img width="800" height="317" alt="ScreenRecording2026-12-12200216-ezgif com-added-text" src="https://github.com/user-attachments/assets/ccfb89bc-4c56-49d6-84e5-9d3e2a623113" />
+<br/><br/>
 
 ### 5. Rewarding team upkeep over "one-man army" strategies
 One-man army strategies refer to stacking buffs on one character to make them very powerful at the cost of neglecting the rest of the team. In testing, I found that such strategies are far less interesting for the user to play, since with less characters there are less options for the user to consider, which gives rise to more linear gameplay. So **the team with more living units attacks more often**; ignoring downed teammates is punished, and keeping everyone alive is comparatively more rewarded.
