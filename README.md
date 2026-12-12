@@ -4,7 +4,8 @@ A turn-based RPG played in the terminal. You command a party of allies against a
 
 
 
-https://github.com/user-attachments/assets/6b3df93e-f164-4e35-884d-b93b60cba1d1
+[giphy.webm](https://github.com/user-attachments/assets/2256e5c2-d673-48a7-9d3c-18b91407f73b)
+
 
 
 
