@@ -489,7 +489,9 @@ class Game(object):
             return
 
         if len(self.remaining_enemies()) == 0:
+            self.print_summary()
             print("You have defeated all enemies!")
         elif len(self.remaining_allies()) == 0:
+            self.print_summary()
             print("You were defeated!")
         print("Game Over")
