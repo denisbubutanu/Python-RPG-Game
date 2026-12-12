@@ -2,7 +2,11 @@
 
 A turn-based RPG played in the terminal. You command a party of allies against a team of computer-controlled enemies, each with a distinct class, special abilities and items.
 
-<img width="750" height="319" alt="giphy" src="https://github.com/user-attachments/assets/31b1c586-133c-4de5-90d2-b56dcc226bc8" />
+
+
+https://github.com/user-attachments/assets/6b3df93e-f164-4e35-884d-b93b60cba1d1
+
+
 
 
 **Started as:** university coursework to practise OOP (classes, objects, getters/setters). It initially started as being a 1 vs 1 game with only two classes and far less nuance. 
