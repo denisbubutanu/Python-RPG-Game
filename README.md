@@ -31,14 +31,14 @@ Using GitHub Codespaces, the following link should allow you to play the game: [
 
 | | |
 |---|---|
-| **attack** | current turn character attacks the target character |
-| **fireball** | current turn character casts a fireball to damage all enemies if the character is a Wizard and has enough magic points|
-| **invisibility** | current turn character goes invisible if the character is an Assassin and is not already invisible |
-| **arrow** | current turn character shoots the target with an arrow if the character is an Archer and has enough arrows |
-| **use** | current turn character uses the item currently in their pouch on the target if the item has enough uses left |
-| **status** | current turn character checks the status of another target character. This does not take the character's turn |
-| **pass** | current turn character's turn is passed. Mostly developer command used for debugging and seldom useful in edge cases in combat with invisible characters |
-| **quit** | instantly ends the game |
+| **attack (all characters)** | current turn character attacks the target character |
+| **fireball (Wizards only)** | current turn character casts a fireball to damage all enemies if the character is a Wizard and has enough magic points|
+| **invisibility (Assassins only)** | current turn character goes invisible if the character is an Assassin and is not already invisible |
+| **arrow (Archers only)** | current turn character shoots the target with an arrow if the character is an Archer and has enough arrows |
+| **use (all characters)** | current turn character uses the item currently in their pouch on the target if the item has enough uses left |
+| **status (all characters)** | current turn character checks the status of another target character. This does not take the character's turn |
+| **pass (all characters)** | current turn character's turn is passed. Mostly developer command used for debugging and seldom useful in edge cases in combat with invisible characters |
+| **quit (all characters)** | instantly ends the game |
 
 ---
 
